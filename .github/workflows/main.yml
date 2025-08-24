@@ -1,0 +1,24 @@
+name:Python CI
+on:
+ push:
+  branches:
+   -main
+ pull_requests:
+   -main
+   -stage
+   -production
+   jobs:
+     test:
+       runs_on:ubuntu-latest
+       steps:
+        #step1:Checkout the code from repository
+         -name:checkout repository
+          uses:actions/checkout@v4
+        #step2:setup python environment
+         -name:setup python
+         uses:actions/setup-python@v2
+         with:
+          python-version:'3.8'
+          step3:Run tests
+          -name:run tests
+          run:pytest
